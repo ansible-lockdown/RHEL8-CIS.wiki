@@ -5,34 +5,34 @@ Summary
 As the end user you should only need to adjust the variables found within the defaults/main.yml. These address things ranging from very high level role controls to site specific host settings. Please reivew these before running the role to get a full understanding of what will need to be configured before running this role. 
 
 #### Disables controls that fail within travis testing pipelines. Setting to true will skip controls that are not supported with travis.
-rhel8cis_skip_for_travis: false
+`rhel8cis_skip_for_travis: false`
 
 #### Disables controls that fail within container environments, Setting this to true will skip controls that are not supported by cloud environments
-rhel8cis_system_is_container: false
+`rhel8cis_system_is_container: false`
 
 #### Disable controls that are not supported in Amazon EC2 VM instances. Setting this value to true will skip controls that are not supported by EC2
 **rhel8cis was dropped from prefix for internal test pipeline needs**
-system_is_ec2: false
+`system_is_ec2: false`
 
 #### Run CIS checks that we typically do NOT want to automate due to the high probability of breaking the system (Default: false)
-rhel8cis_notauto: false
+`rhel8cis_notauto: false`
 
 #### Disables whole control sections
 **General Settings (Section 1) (Default: true)**
-rhel8cis_section1: true
+`rhel8cis_section1: true`
 **Services settings (Section 2) (Default: true)**
-rhel8cis_section2: true
+`rhel8cis_section2: true`
 **Network settings (Section 3) (Default: true)**
-rhel8cis_section3: true
+`rhel8cis_section3: true`
 **Logging and Auditing settings (Section 4) (Default: true)**
-rhel8cis_section4: true
+`rhel8cis_section4: true`
 **Access, Authentication and Authorization settings (Section 5) (Default: true)**
-rhel8cis_section5: true
+`rhel8cis_section5: true`
 **System Maintenance settings (Section 6) (Default: true)**
-rhel8cis_section6: true
+`rhel8cis_section6: true`
 
 #### Disable SELinux related tasks. Set to true to disable 
-rhel8cis_selinux_disable: false
+`rhel8cis_selinux_disable: false`
 
 #### Disable individual controls
 **These variables correspond with the CIS rule IDs or paragraph numbers defined in the CIS benchmark documents**
@@ -331,32 +331,32 @@ rhel8cis_allow_autofs: false
 
 #### Section 1 related vars
 **1.3.3 var log location variable**
-rhel8cis_varlog_location: "/var/log/sudo.log"
+`rhel8cis_varlog_location: "/var/log/sudo.log"`
 
 **xinetd required**
-rhel8cis_xinetd_required: false
+`rhel8cis_xinetd_required: false`
 
 **RedHat Satellite Subscription items**
-rhel8cis_rhnsd_required: false
+`rhel8cis_rhnsd_required: false`
 
 **1.4.2 Bootloader password**
-rhel8cis_bootloader_password: random
-rhel8cis_set_boot_pass: false
+`rhel8cis_bootloader_password: random
+rhel8cis_set_boot_pass: false`
 
 **1.10/1.11 Set crypto policy (LEGACY, DEFAULT, FUTURE, FIPS)**
 **Control 1.10 sates not ot use LEGACY and control 1.11 says to use FUTURE or FIPS.**
-rhel8cis_crypto_policy: "FIPS"
+`rhel8cis_crypto_policy: "FIPS"`
 
 **System network parameters (host only OR host and router)**
-rhel8cis_is_router: false
+`rhel8cis_is_router: false`
 
 **IPv6 required**
-rhel8cis_ipv6_required: true
+`rhel8cis_ipv6_required: true`
 
 **AIDE**
-rhel8cis_config_aide: true
+`rhel8cis_config_aide: true`
 **AIDE cron settings**
-rhel8cis_aide_cron:
+`rhel8cis_aide_cron:
     cron_user: root
     cron_file: /etc/crontab
     aide_job: '/usr/sbin/aide --check'
@@ -365,62 +365,64 @@ rhel8cis_aide_cron:
     aide_day: '*'
     aide_month: '*'
     aide_weekday: '*'
+    `
 
 **SELinux policy**
-rhel8cis_selinux_pol: targeted
+`rhel8cis_selinux_pol: targeted`
 
 **Whether or not to run tasks related to auditing/patching the desktop environment**
-rhel8cis_gui: no
+`rhel8cis_gui: no`
 
 **Set to 'true' if X Windows is needed in your environment**
-rhel8cis_xwindows_required: no
+`rhel8cis_xwindows_required: no`
 
-rhel8cis_openldap_clients_required: false
-rhel8cis_telnet_required: false
-rhel8cis_talk_required: false
-rhel8cis_rsh_required: false
-rhel8cis_ypbind_required: false
+`rhel8cis_openldap_clients_required: false`
+`rhel8cis_telnet_required: false`
+`rhel8cis_talk_required: false`
+`rhel8cis_rsh_required: false`
+`rhel8cis_ypbind_required: false`
 
 **2.2.1.1 Time Synchronization - Either chrony or ntp**
-rhel8cis_time_synchronization: chrony
+`rhel8cis_time_synchronization: chrony`
 
 **2.2.1.2 Time Synchronization servers - used in template file chrony.conf.j2**
-rhel8cis_time_synchronization_servers:
+`rhel8cis_time_synchronization_servers:
     - 0.pool.ntp.org
     - 1.pool.ntp.org
     - 2.pool.ntp.org
     - 3.pool.ntp.org
-
-rhel8cis_chrony_server_options: "minpoll 8"
-rhel8cis_ntp_server_options: "iburst"
+`
+`rhel8cis_chrony_server_options: "minpoll 8"`
+`rhel8cis_ntp_server_options: "iburst"`
 
 #### Section3 vars
 **3.4.2 | PATCH | Ensure /etc/hosts.allow is configured**
-rhel8cis_host_allow:
+`rhel8cis_host_allow:
     - "10.0.0.0/255.0.0.0"
     - "172.16.0.0/255.240.0.0"
     - "192.168.0.0/255.255.0.0"
-
+`
 **Firewall Service - either firewalld, iptables, or nftables**
-rhel8cis_firewall: firewalld
+`rhel8cis_firewall: firewalld`
 
 **3.4.2.4 Default zone setting**
-rhel8cis_default_zone: public
+`rhel8cis_default_zone: public`
 
 **3.4.2.5 Zone and Interface setting**
-rhel8cis_int_zone: customezone
-rhel8cis_interface: eth0
+`rhel8cis_int_zone: customezone`
+`rhel8cis_interface: eth0`
 
+`
 rhel8cis_firewall_services:
     - ssh
     - dhcpv6-client
-
+`
 **3.4.3.2 Set nftables new table create**
-rhel8cis_nft_tables_autoNewTable: true
-rhel8cis_nft_tables_tableName: filter
+`rhel8cis_nft_tables_autoNewTable: true`
+`rhel8cis_nft_tables_tableName: filter`
 
 **3.4.3.3 Set nftables new chain create**
-rhel8cis_nft_tables_autoChainCreate: true
+`rhel8cis_nft_tables_autoChainCreate: true`
 
 **Warning Banner Content (issue, issue.net, motd)**
 ````
@@ -429,27 +431,28 @@ rhel8cis_warning_banner: |
 # End Banner
 ````
 #### Section4 vars
-
+`
 rhel8cis_auditd:
     admin_space_left_action: halt
     max_log_file_action: keep_logs
+`
 
-rhel8cis_logrotate: "daily"
+`rhel8cis_logrotate: "daily"`
 
 **The audit_back_log_limit value should never be below 8192**
-rhel8cis_audit_back_log_limit: 8192
+`rhel8cis_audit_back_log_limit: 8192`
 
 **The max_log_file parameter should be based on your sites policy**
-rhel8cis_max_log_file_size: 10
+`rhel8cis_max_log_file_size: 10`
 
 **RHEL-08-4.2.1.4/4.2.1.5 remote and destation log server name**
-rhel8cis_remote_log_server: logagg.example.com
+`rhel8cis_remote_log_server: logagg.example.com`
 
 **RHEL-08-4.2.1.5**
-rhel8cis_system_is_log_server: false
+`rhel8cis_system_is_log_server: false`
 
 #### Section5 vars
-
+`
 rhel8cis_sshd:
     clientalivecountmax: 3
     clientaliveinterval: 300
@@ -461,66 +464,75 @@ rhel8cis_sshd:
     # allowgroups: systems dba
     # denyusers:
     # denygroups:
-rhel8cis_pam_faillock:
+    `
+`rhel8cis_pam_faillock:
     attempts: 5
     interval: 900
     unlock_time: 900
     fail_for_root: no
     remember: 5
     pwhash: sha512
+`
 
 **5.2.5 SSH LogLevel setting. Options are INFO or VERBOSE**
-rhel8cis_ssh_loglevel: INFO
+`rhel8cis_ssh_loglevel: INFO`
 
 **5.2.19 SSH MaxSessions setting. Must be 4 our less**
-rhel8cis_ssh_maxsessions: 4
-rhel8cis_inactivelock:
+`rhel8cis_ssh_maxsessions: 4`
+`rhel8cis_inactivelock:
     lock_days: 30
+`
 
 **5.3.1/5.3.2 Custon authselect profile settings. Settings in place now will fail, they are place holders from the control example**
-rhel8cis_authselect:
+`rhel8cis_authselect:
     custom_profile_name: custom-profile
     default_file_to_copy: "sssd --symlink-meta"
     options: with-sudo with-faillock without-nullok
+`
 
 **5.3.1 Enable automation to creat custom profile settings, using the setings above**
-rhel8cis_authselect_custom_profile_create: true
+`rhel8cis_authselect_custom_profile_create: true`
 
 **5.3.2 Enable autmoation to select custom profile options, using the settings above**
-rhel8cis_authselect_custom_profile_select: true
+`rhel8cis_authselect_custom_profile_select: true`
 
+`
 rhel8cis_pass:
     max_days: 365
-    min_days: 7
+    min_days: 7`
     warn_age: 7
+    `
 **Syslog system - either rsyslog or syslog-ng**
-rhel8cis_syslog: rsyslog
-rhel8cis_rsyslog_ansibleManaged: true
+`rhel8cis_syslog: rsyslog`
+`rhel8cis_rsyslog_ansibleManaged: true`
 
+`
 rhel8cis_vartmp:
     source: /tmp
     fstype: none
     opts: "defaults,nodev,nosuid,noexec,bind"
     enabled: no
-
+`
 **Starting GID for interactive users**
-rhel8cis_int_gid: 1000
+`rhel8cis_int_gid: 1000`
 
 **RHEL-08-5.4.5**
 **Session timeout setting file (TMOUT setting can be set in multiple files)**
 **Timeout value is in seconds. (60 seconds * 10 = 600)**
+`
 rhel8cis_shell_session_timeout:
     file: /etc/profile.d/tmout.sh
     timeout: 600
+    `
 **RHEL-08-5.4.1.5 Allow ansible to expire password for account with a last changed date in the future. False will just display users in violation, true will expire those users passwords**
-rhel8cis_futurepwchgdate_autofix: true
+`rhel8cis_futurepwchgdate_autofix: true`
 
 #### Section6 vars
 
 **RHEL-08_6.1.1 Allow ansible to adjust package descrepancies . False will just display packages with descrepancies, True will correct descrepancies**
-rhelcis_rpm_descrep_autofixes: true
+`rhelcis_rpm_descrep_autofixes: true`
 
 **RHEL-08_6.1.10 Allow ansible to adjust world-writable files. False will just display world-writable files, True will remove world-writable**
-rhel8cis_no_world_write_adjust: true
-rhel8cis_passwd_label: "{{ (this_item | default(item)).id }}: {{ (this_item | default(item)).dir }}"
+`rhel8cis_no_world_write_adjust: true`
+`rhel8cis_passwd_label: "{{ (this_item | default(item)).id }}: {{ (this_item | default(item)).dir }}"`
 rhel8cis_dotperm_ansibleManaged: true
