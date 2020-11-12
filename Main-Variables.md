@@ -4,7 +4,7 @@ Summary
 -------
 As the end user you should only need to adjust the variables found within the defaults/main.yml. These address things ranging from very high level role controls to site specific host settings. Please reivew these before running the role to get a full understanding of what will need to be configured before running this role. 
 
-##### **Disables controls that fail within travis testing pipelines. Setting to true will skip controls that are not supported with travis.**
+#### Disables controls that fail within travis testing pipelines. Setting to true will skip controls that are not supported with travis.
 rhel8cis_skip_for_travis: false
 
 ##### Disables controls that fail within container environments, Setting this to true will skip controls that are not supported by cloud environments
