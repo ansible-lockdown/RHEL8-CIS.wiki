@@ -4,20 +4,20 @@ Summary
 -------
 As the end user you should only need to adjust the variables found within the defaults/main.yml. These address things ranging from very high level role controls to site specific host settings. Please reivew these before running the role to get a full understanding of what will need to be configured before running this role. 
 
-#### Disables controls that fail within travis testing pipelines. Setting to true will skip controls that are not supported with travis.
+##### Disables controls that fail within travis testing pipelines. Setting to true will skip controls that are not supported with travis.
 `rhel8cis_skip_for_travis: false`
 
-#### Disables controls that fail within container environments, Setting this to true will skip controls that are not supported by cloud environments
+##### Disables controls that fail within container environments, Setting this to true will skip controls that are not supported by cloud environments
 `rhel8cis_system_is_container: false`
 
-#### Disable controls that are not supported in Amazon EC2 VM instances. Setting this value to true will skip controls that are not supported by EC2
+##### Disable controls that are not supported in Amazon EC2 VM instances. Setting this value to true will skip controls that are not supported by EC2
 **rhel8cis was dropped from prefix for internal test pipeline needs**
 `system_is_ec2: false`
 
-#### Run CIS checks that we typically do NOT want to automate due to the high probability of breaking the system (Default: false)
+##### Run CIS checks that we typically do NOT want to automate due to the high probability of breaking the system (Default: false)
 `rhel8cis_notauto: false`
 
-#### Disables whole control sections
+##### Disables whole control sections
 **General Settings (Section 1) (Default: true)**
 `rhel8cis_section1: true`
 **Services settings (Section 2) (Default: true)**
@@ -31,10 +31,10 @@ As the end user you should only need to adjust the variables found within the de
 **System Maintenance settings (Section 6) (Default: true)**
 `rhel8cis_section6: true`
 
-#### Disable SELinux related tasks. Set to true to disable 
+##### Disable SELinux related tasks. Set to true to disable 
 `rhel8cis_selinux_disable: false`
 
-#### Disable individual controls
+##### Disable individual controls
 **These variables correspond with the CIS rule IDs or paragraph numbers defined in the CIS benchmark documents**
 **PLEASE NOTE: These work in coordination with the section # group variables and tags**
 **You must enable an entire section in order for the variables below to take effect**
@@ -295,7 +295,7 @@ rhel8cis_rule_6_2_19: true
 rhel8cis_rule_6_2_20: true
 ````
 
-#### Disable controls that remove/disable services. Set to false to remove specific service
+##### Disable controls that remove/disable services. Set to false to remove specific service
 ````
 # Service configuration booleans set true to keep service
 rhel8cis_avahi_server: false
@@ -329,7 +329,7 @@ rhel8cis_net_snmp: false
 rhel8cis_allow_autofs: false
 ````
 
-#### Section 1 related vars
+##### Section 1 related vars
 **1.3.3 var log location variable**
 `rhel8cis_varlog_location: "/var/log/sudo.log"`
 
@@ -395,7 +395,7 @@ rhel8cis_set_boot_pass: false`
 `rhel8cis_chrony_server_options: "minpoll 8"`
 `rhel8cis_ntp_server_options: "iburst"`
 
-#### Section3 vars
+##### Section3 vars
 **3.4.2 | PATCH | Ensure /etc/hosts.allow is configured**
 `rhel8cis_host_allow:
     - "10.0.0.0/255.0.0.0"
@@ -430,7 +430,7 @@ rhel8cis_warning_banner: |
     Authorized uses only. All activity may be monitored and reported.
 # End Banner
 ````
-#### Section4 vars
+##### Section4 vars
 `
 rhel8cis_auditd:
     admin_space_left_action: halt
@@ -451,7 +451,7 @@ rhel8cis_auditd:
 **RHEL-08-4.2.1.5**
 `rhel8cis_system_is_log_server: false`
 
-#### Section5 vars
+##### Section5 vars
 `
 rhel8cis_sshd:
     clientalivecountmax: 3
@@ -527,7 +527,7 @@ rhel8cis_shell_session_timeout:
 **RHEL-08-5.4.1.5 Allow ansible to expire password for account with a last changed date in the future. False will just display users in violation, true will expire those users passwords**
 `rhel8cis_futurepwchgdate_autofix: true`
 
-#### Section6 vars
+##### Section6 vars
 
 **RHEL-08_6.1.1 Allow ansible to adjust package descrepancies . False will just display packages with descrepancies, True will correct descrepancies**
 `rhelcis_rpm_descrep_autofixes: true`
