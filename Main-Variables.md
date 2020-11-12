@@ -18,7 +18,7 @@ As the end user you should only need to adjust the variables found within the de
 `rhel8cis_notauto: false`
 
 ##### Disables whole control sections
-<p>**General Settings (Section 1) (Default: true)**<br>
+**General Settings (Section 1) (Default: true)**<br>
 `rhel8cis_section1: true`<br>
 **Services settings (Section 2) (Default: true)**<br>
 `rhel8cis_section2: true`<br>
@@ -29,7 +29,7 @@ As the end user you should only need to adjust the variables found within the de
 **Access, Authentication and Authorization settings (Section 5) (Default: true)**<br>
 `rhel8cis_section5: true`<br>
 **System Maintenance settings (Section 6) (Default: true)**<br>
-`rhel8cis_section6: true`<br></p>
+`rhel8cis_section6: true`<br>
 
 ##### Disable SELinux related tasks. Set to true to disable 
 `rhel8cis_selinux_disable: false`
