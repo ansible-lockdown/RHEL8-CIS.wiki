@@ -34,7 +34,21 @@ As the end user you should only need to adjust the variables found within the de
 #### Disable SELinux related tasks. Set to true to disable 
 `rhel8cis_selinux_disable: false`
 
-#### Disable individual controls
+#### Python Binary<br>This is used for python3 Installations where python2 OS modules are used in ansible
+`python2_bin: /bin/python2.7`
+
+#### Benchmark name used by audting control role<br>The audit variable found at the base
+`benchmark: RHEL8-CIS`
+
+### Audit Toggles
+#### Enable goss binary download
+`rhel8cis_setup_audit: false`
+#### Options are downoad from github or copy from pre downloaded location<br>copy or download
+`get_goss_file: download`
+#### Enable audits to run
+`rhel8cis_run_audit: false`
+
+### Disable individual controls
 **These variables correspond with the CIS rule IDs or paragraph numbers defined in the CIS benchmark documents**
 **PLEASE NOTE: These work in coordination with the section # group variables and tags**
 **You must enable an entire section in order for the variables below to take effect**
@@ -329,34 +343,44 @@ rhel8cis_net_snmp: false
 rhel8cis_allow_autofs: false
 ````
 
-#### Section 1 related vars
-**1.3.3 var log location variable**<br>
-`rhel8cis_varlog_location: "/var/log/sudo.log"`
+### Section 1 related vars
+#### 1.1.2<br>These settings go into the /etc/fstab file for the /tmp mount settings<br>The value must contain nosuid,nodev,noexec to conform to CIS standards<br>rhel8cis_tmp_tmpfs_settings: "defaults,rw,nosuid,nodev,noexec,relatime 0 0"<br>If set true uses the tmp.mount service else using fstab configuration
+`rhel8cis_tmp_svc: false`
 
-**xinetd required**<br>
-`rhel8cis_xinetd_required: false`
-
-**RedHat Satellite Subscription items**<br>
+#### 1.2.1<br>This is the login information for your RedHat Subscription<br>DO NOT USE PLAIN TEXT PASSWORDS!!!!!<br>The intent here is to use a password utility like Ansible Vault here
+````
+rhel8cis_rh_sub_user: user
+rhel8cis_rh_sub_password: password
+````
+#### 1.2.2<br>Do you require rhnsd<br>RedHat Satellite Subscription items
 `rhel8cis_rhnsd_required: false`
 
-**1.4.2 Bootloader password**<br>
-`rhel8cis_bootloader_password: random
-rhel8cis_set_boot_pass: false`
+#### 1.3.3 var log location variable
+`rhel8cis_varlog_location: "/var/log/sudo.log"`
 
-**1.10/1.11 Set crypto policy (LEGACY, DEFAULT, FUTURE, FIPS)**<br>
-**Control 1.10 sates not ot use LEGACY and control 1.11 says to use FUTURE or FIPS.**<br>
-`rhel8cis_crypto_policy: "FIPS"`
+#### xinetd required
+`rhel8cis_xinetd_required: false`
 
-**System network parameters (host only OR host and router)**<br>
+#### 1.4.2 Bootloader password
+````
+rhel8cis_bootloader_password_hash: 'grub.pbkdf2.sha512.changethispassword'
+rhel8cis_bootloader_password: random
+rhel8cis_set_boot_pass: false
+````
+#### 1.10/1.11 Set crypto policy (LEGACY, DEFAULT, FUTURE, FIPS)<br>Control 1.10 sates not ot use LEGACY and control 1.11 says to use FUTURE or FIPS.
+`hel8cis_crypto_policy: "FIPS"`
+
+#### System network parameters (host only OR host and router)
 `rhel8cis_is_router: false`
 
-**IPv6 required**<br>
+#### IPv6 required
 `rhel8cis_ipv6_required: true`
 
-**AIDE**<br>
+#### AIDE
 `rhel8cis_config_aide: true`
-**AIDE cron settings**<br>
-`rhel8cis_aide_cron:
+#### AIDE cron settings
+````
+rhel8cis_aide_cron:
     cron_user: root
     cron_file: /etc/crontab
     aide_job: '/usr/sbin/aide --check'
@@ -365,94 +389,102 @@ rhel8cis_set_boot_pass: false`
     aide_day: '*'
     aide_month: '*'
     aide_weekday: '*'
-    `
-
-**SELinux policy**<br>
+````
+#### SELinux policy
 `rhel8cis_selinux_pol: targeted`
 
-**Whether or not to run tasks related to auditing/patching the desktop environment**<br>
+#### Whether or not to run tasks related to auditing/patching the desktop environment
 `rhel8cis_gui: no`
 
-**Set to 'true' if X Windows is needed in your environment**<br>
-`rhel8cis_xwindows_required: no`
+#### Set to 'true' if X Windows is needed in your environment
+`rhel8cis_xwindows_required: false`
 
-`rhel8cis_openldap_clients_required: false`
-`rhel8cis_telnet_required: false`
-`rhel8cis_talk_required: false`
-`rhel8cis_rsh_required: false`
-`rhel8cis_ypbind_required: false`
-
-**2.2.1.1 Time Synchronization - Either chrony or ntp**<br>
+#### Other required clients
+````
+rhel8cis_openldap_clients_required: false
+rhel8cis_telnet_required: false
+rhel8cis_talk_required: false
+rhel8cis_rsh_required: false
+rhel8cis_ypbind_required: false
+````
+#### 2.2.1.1 Time Synchronization - Either chrony or ntp
 `rhel8cis_time_synchronization: chrony`
 
-**2.2.1.2 Time Synchronization servers - used in template file chrony.conf.j2**<br>
-`rhel8cis_time_synchronization_servers:
+#### 2.2.1.2 Time Synchronization servers - used in template file chrony.conf.j2
+````
+rhel8cis_time_synchronization_servers:
     - 0.pool.ntp.org
     - 1.pool.ntp.org
     - 2.pool.ntp.org
     - 3.pool.ntp.org
-`
-`rhel8cis_chrony_server_options: "minpoll 8"`
-`rhel8cis_ntp_server_options: "iburst"`
 
-#### Section3 vars
-**3.4.2 | PATCH | Ensure /etc/hosts.allow is configured**<br>
-`rhel8cis_host_allow:
+rhel8cis_chrony_server_options: "minpoll 8"
+rhel8cis_ntp_server_options: "iburst"
+````
+### Section3 vars
+#### 3.4.2 | PATCH | Ensure /etc/hosts.allow is configured
+````
+rhel8cis_host_allow:
     - "10.0.0.0/255.0.0.0"
     - "172.16.0.0/255.240.0.0"
     - "192.168.0.0/255.255.0.0"
-`
-**Firewall Service - either firewalld, iptables, or nftables**<br>
+````
+#### Firewall Service - either firewalld, iptables, or nftables
 `rhel8cis_firewall: firewalld`
 
-**3.4.2.4 Default zone setting**<br>
+#### 3.4.2.4 Default zone setting
 `rhel8cis_default_zone: public`
 
-**3.4.2.5 Zone and Interface setting**<br>
-`rhel8cis_int_zone: customezone`
-`rhel8cis_interface: eth0`
-
-`
+#### 3.4.2.5 Zone and Interface setting
+````
+rhel8cis_int_zone: customezone
+rhel8cis_interface: eth0
+````
+#### Firewall services
+````
 rhel8cis_firewall_services:
     - ssh
     - dhcpv6-client
-`
-**3.4.3.2 Set nftables new table create**<br>
-`rhel8cis_nft_tables_autoNewTable: true`
-`rhel8cis_nft_tables_tableName: filter`
-
-**3.4.3.3 Set nftables new chain create**<br>
+````
+#### 3.4.3.2 Set nftables new table create
+````
+rhel8cis_nft_tables_autonewtable: true
+rhel8cis_nft_tables_tablename: filter
+````
+#### 3.4.3.3 Set nftables new chain create
 `rhel8cis_nft_tables_autoChainCreate: true`
 
-**Warning Banner Content (issue, issue.net, motd)**<br>
+#### Warning Banner Content (issue, issue.net, motd)
 ````
 rhel8cis_warning_banner: |
     Authorized uses only. All activity may be monitored and reported.
 # End Banner
 ````
-#### Section4 vars
-`
+### Section4 vars
+#### auditd settings
+````
 rhel8cis_auditd:
+    space_left_action: email
+    action_mail_acct: root
     admin_space_left_action: halt
     max_log_file_action: keep_logs
-`
 
-`rhel8cis_logrotate: "daily"`
-
-**The audit_back_log_limit value should never be below 8192**<br>
+rhel8cis_logrotate: "daily"
+````
+#### The audit_back_log_limit value should never be below 8192
 `rhel8cis_audit_back_log_limit: 8192`
 
-**The max_log_file parameter should be based on your sites policy**<br>
+#### The max_log_file parameter should be based on your sites policy
 `rhel8cis_max_log_file_size: 10`
 
-**RHEL-08-4.2.1.4/4.2.1.5 remote and destation log server name**<br>
+#### RHEL-08-4.2.1.4/4.2.1.5 remote and destation log server name
 `rhel8cis_remote_log_server: logagg.example.com`
 
-**RHEL-08-4.2.1.5**
+#### RHEL-08-4.2.1.5
 `rhel8cis_system_is_log_server: false`
 
-#### Section5 vars
-`
+### Section5 vars
+````
 rhel8cis_sshd:
     clientalivecountmax: 3
     clientaliveinterval: 300
@@ -464,75 +496,124 @@ rhel8cis_sshd:
     # allowgroups: systems dba
     # denyusers:
     # denygroups:
-    `
-`rhel8cis_pam_faillock:
+rhel8cis_pam_faillock:
     attempts: 5
     interval: 900
     unlock_time: 900
     fail_for_root: no
     remember: 5
     pwhash: sha512
-`
-
-**5.2.5 SSH LogLevel setting. Options are INFO or VERBOSE**<br>
+````
+#### 5.2.5 SSH LogLevel setting. Options are INFO or VERBOSE
 `rhel8cis_ssh_loglevel: INFO`
 
-**5.2.19 SSH MaxSessions setting. Must be 4 our less**<br>
-`rhel8cis_ssh_maxsessions: 4`
-`rhel8cis_inactivelock:
+#### 5.2.19 SSH MaxSessions setting. Must be 4 our less
+````
+rhel8cis_ssh_maxsessions: 4
+rhel8cis_inactivelock:
     lock_days: 30
-`
-
-**5.3.1/5.3.2 Custon authselect profile settings. Settings in place now will fail, they are place holders from the control example**<br>
-`rhel8cis_authselect:
+````
+#### 5.3.1/5.3.2 Custon authselect profile settings. Settings in place now will fail, they are place holders from the control example
+````
+rhel8cis_authselect:
     custom_profile_name: custom-profile
     default_file_to_copy: "sssd --symlink-meta"
     options: with-sudo with-faillock without-nullok
-`
+````
+#### 5.3.1 Enable automation to creat custom profile settings, using the setings above
+`rhel8cis_authselect_custom_profile_create: false`
 
-**5.3.1 Enable automation to creat custom profile settings, using the setings above**<br>
-`rhel8cis_authselect_custom_profile_create: true`
-
-**5.3.2 Enable autmoation to select custom profile options, using the settings above**<br>
-`rhel8cis_authselect_custom_profile_select: true`
-
-`
+#### 5.3.2 Enable autmoation to select custom profile options, using the settings above
+`rhel8cis_authselect_custom_profile_select: false`
+````
 rhel8cis_pass:
     max_days: 365
-    min_days: 7`
+    min_days: 7
     warn_age: 7
-    `
-**Syslog system - either rsyslog or syslog-ng**
-`rhel8cis_syslog: rsyslog`
-`rhel8cis_rsyslog_ansibleManaged: true`
-
-`
+# Syslog system - either rsyslog or syslog-ng
+rhel8cis_syslog: rsyslog
+rhel8cis_rsyslog_ansibleManaged: true
+````
+````
 rhel8cis_vartmp:
     source: /tmp
     fstype: none
     opts: "defaults,nodev,nosuid,noexec,bind"
     enabled: no
-`
-**Starting GID for interactive users**
+````
+#### PAM
+````
+rhel8cis_pam_password: 
+    minlen: "14"
+    minclass: "4"
+````
+#### Starting GID for interactive users
 `rhel8cis_int_gid: 1000`
 
-**RHEL-08-5.4.5**
-**Session timeout setting file (TMOUT setting can be set in multiple files)**
-**Timeout value is in seconds. (60 seconds * 10 = 600)**
-`
+#### RHEL-08-5.4.5<br>Session timeout setting file (TMOUT setting can be set in multiple files)<br>Timeout value is in seconds. (60 seconds * 10 = 600)
+````
 rhel8cis_shell_session_timeout:
     file: /etc/profile.d/tmout.sh
     timeout: 600
-    `
-**RHEL-08-5.4.1.5 Allow ansible to expire password for account with a last changed date in the future. False will just display users in violation, true will expire those users passwords**
+````
+#### RHEL-08-5.4.1.5<br>Allow ansible to expire password for account with a last changed date in the future. False will just display users in violation, true will expire those users passwords
 `rhel8cis_futurepwchgdate_autofix: true`
 
-#### Section6 vars
+#### wheel users list
+`rhel8cis_wheel_users: "root"`
 
-**RHEL-08_6.1.1 Allow ansible to adjust package descrepancies . False will just display packages with descrepancies, True will correct descrepancies**
+### Section6 vars
+
+#### RHEL-08_6.1.1<br>Allow ansible to adjust package descrepancies . False will just display packages with descrepancies, True will correct descrepancies
 `rhelcis_rpm_descrep_autofixes: true`
 
-**RHEL-08_6.1.10 Allow ansible to adjust world-writable files. False will just display world-writable files, True will remove world-writable**
-`rhel8cis_no_world_write_adjust: true`
-`rhel8cis_passwd_label: "{{ (this_item | default(item)).id }}: {{ (this_item | default(item)).dir }}"`
+#### RHEL-08_6.1.10<br>Allow ansible to adjust world-writable files. False will just display world-writable files, True will remove world-writable
+````
+rhel8cis_no_world_write_adjust: true
+rhel8cis_passwd_label: "{{ (this_item | default(item)).id }}: {{ (this_item | default(item)).dir }}"
 rhel8cis_dotperm_ansibleManaged: true
+````
+### Goss Audit Variables
+#### how to get audit files onto host options<br>options are git/copy/get_url
+`rhel8cis_audit_content: git`
+
+#### git
+````
+rhel8cis_audit_file_git: "https://github.com/ansible-lockdown/{{ benchmark }}-Audit.git"
+rhel8cis_audit_git_version: main
+````
+#### copy:
+`rhel8cis_audit_local_copy: "some path to copy from"`
+
+#### get_url:
+`rhel8cis_audit_files_url: "some url maybe s3?"`
+
+
+#### audit controls
+```
+goss_version:
+  release: v0.3.16
+  checksum: 'sha256:827e354b48f93bce933f5efcd1f00dc82569c42a179cf2d384b040d8a80bfbfb'
+```
+#### Audit Settings
+```
+#goss_checksum: "checksum_{{ goss_version }}"
+goss_path: /usr/local/bin/
+goss_bin: "{{ goss_path }}goss"
+goss_format: documentation
+goss_url: "https://github.com/aelsabbahy/goss/releases/download/{{ goss_version.release }}/goss-linux-amd64"
+```
+#### Goss tests information
+```
+goss_audit_dir: "/var/tmp/{{ benchmark }}-Audit/"
+goss_file: "{{ goss_audit_dir }}goss.yml"
+goss_vars_path: "{{ goss_audit_dir }}/vars/{{ ansible_hostname }}.yml"
+goss_out_dir: '/var/tmp'
+pre_audit_outfile: "{{ goss_out_dir }}/pre_remediation_scan"
+post_audit_outfile: "{{ goss_out_dir }}/post_remediation_scan"
+
+Audit_results: |
+      The pre remediation results are: {{ pre_audit_summary }}.
+      The post remediation results are: {{ post_audit_summary }}.
+      Full breakdown can be found in {{ goss_out_dir }}
+```
